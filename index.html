@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Your Name — Commercial Filmmaker &amp; Brand Photographer</title>
+  <title>elhiyani visuals — Filmmaker. Photographer. Brand Storyteller</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet" />
@@ -122,7 +122,6 @@
         #090909;
     }
 
-    /* Replace background image easily by adding <img class="hero-bg" src="images/hero.jpg"> */
     .hero-bg {
       position: absolute;
       inset: 0;
@@ -631,7 +630,18 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0.65;
+      filter: blur(12px) brightness(0.7);
+      transform: scale(1.08);
+      opacity: 0.85;
+      z-index: 0;
+    }
+
+    .bts-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(9, 9, 9, 0.55) 0%, rgba(9, 9, 9, 0.25) 50%, rgba(9, 9, 9, 0.7) 100%);
+      z-index: 1;
     }
 
     .bts-overlay {
@@ -721,17 +731,90 @@
         display: none;
       }
     }
+
+    /* 8. CUSTOM CINEMA CLAPPERBOARD CURSOR (Desktop mouse/trackpad only) */
+    .cursor-clap {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 34px;
+      height: 34px;
+      pointer-events: none;
+      z-index: 9999;
+      mix-blend-mode: difference;
+      transform: translate(-24%, -24%);
+      opacity: 0;
+      transition: opacity 0.2s ease, width 0.2s ease, height 0.2s ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      html,
+      body,
+      a,
+      button,
+      .campaign-card {
+        cursor: none !important;
+      }
+
+      .cursor-clap {
+        display: block;
+      }
+
+      .cursor-clap svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+        overflow: visible;
+      }
+
+      .cursor-clap .clap-arm {
+        transform-origin: 8px 23px;
+        transform: rotate(-16deg);
+        transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .cursor-clap.is-hover {
+        width: 42px;
+        height: 42px;
+      }
+
+      .cursor-clap.is-down .clap-arm {
+        transform: rotate(0deg);
+      }
+    }
   </style>
 </head>
 <body>
 
+  <div class="cursor-clap" id="cursorClap" aria-hidden="true">
+    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Top hinged clapper arm (rotates shut on click) -->
+      <g class="clap-arm">
+        <path d="M9 15C8.4 15 8 15.5 8 16.2V22H56V16.8C56 15.8 55.2 15 54.2 15H9Z" fill="#ffffff" />
+        <polygon points="15,15 21,15 17,22 11,22" fill="#000000" />
+        <polygon points="27,15 33,15 29,22 23,22" fill="#000000" />
+        <polygon points="39,15 45,15 41,22 35,22" fill="#000000" />
+        <polygon points="51,15 56,15 53,22 47,22" fill="#000000" />
+      </g>
+      <!-- Middle striped slate bar -->
+      <rect x="8" y="24" width="48" height="7" fill="#ffffff" />
+      <polygon points="11,24 17,24 21,31 15,31" fill="#000000" />
+      <polygon points="23,24 29,24 33,31 27,31" fill="#000000" />
+      <polygon points="35,24 41,24 45,31 39,31" fill="#000000" />
+      <polygon points="47,24 53,24 56,30 56,31 51,31" fill="#000000" />
+      <!-- Slate body -->
+      <path d="M8 31H56V51C56 53.8 53.8 56 51 56H13C10.2 56 8 53.8 8 51V31Z" fill="#ffffff" />
+    </svg>
+  </div>
+
   <!-- TOP NAVIGATION -->
   <header class="navbar" id="navbar">
-    <a href="#" class="brand">Your Name — Studio</a>
+    <a href="#" class="brand">elhiyani visuals</a>
     <nav class="nav-links">
       <a href="#work">Work</a>
       <a href="#project-1">Case Studies</a>
-      <a href="#bts">BTS</a>
+      <a href="#bts">Next Campaign</a>
       <a href="#contact">Contact</a>
     </nav>
     <div class="nav-right">
@@ -741,17 +824,17 @@
 
   <!-- FULL-BLEED HERO -->
   <section class="hero">
-    <!-- Add your hero photo here: <img class="hero-bg" src="images/hero.jpg" alt="Hero frame"> -->
+    <video class="hero-bg" autoplay muted loop playsinline poster="images/hero-sea.jpg">
+      <source src="images/hero-video.mp4" type="video/mp4" />
+    </video>
     <div class="hero-vignette"></div>
     <div class="hero-content">
-      <div class="hero-eyebrow">Commercial Filmmaker &amp; Brand Photographer</div>
+      <div class="hero-eyebrow">Filmmaker. Photographer. Brand Storyteller</div>
       <p class="hero-copy">
-        Short-form brand films.<br />
-        Editorial campaign photography.<br />
-        Every frame built to convert.
+        Short-form films for brands that want to be remembered.
       </p>
       <div class="hero-actions">
-        <a href="https://vimeo.com" target="_blank" rel="noopener" class="btn-outline">&#9654; Watch Showreel</a>
+        <a href="https://vimeo.com/elhiyani" target="_blank" rel="noopener" class="btn-outline">&#9654; Watch Showreel</a>
         <a href="#project-1" class="btn-outline">Explore Case Studies</a>
       </div>
     </div>
@@ -816,6 +899,15 @@
         <span class="card-index">06</span>
         <div class="card-bottom">
           <div class="card-title">FORGE GK110<span>MSI Product Commercial</span></div>
+          <span class="card-pill">View</span>
+        </div>
+      </a>
+
+      <a href="#project-7" class="campaign-card tone-3">
+        <img src="images/meilleure-vue/mv-01.jpg" alt="Meilleure Vue — Eyewear Campaign">
+        <span class="card-index">07</span>
+        <div class="card-bottom">
+          <div class="card-title">Meilleure Vue<span>Luxury Eyewear Campaign</span></div>
           <span class="card-pill">View</span>
         </div>
       </a>
@@ -1088,8 +1180,8 @@
       </div>
 
       <div class="photos-layout">
-        <div class="photo-wide is-poster">
-          <img src="images/msi-forge/msi-main.jpg" alt="MSI FORGE GK110 — Hero Product Visual">
+        <div class="photo-wide is-poster" style="max-height: 760px;">
+          <img src="images/msi-forge/msi-main.jpg" alt="MSI FORGE GK110 — Hero Product Visual" style="max-height: 760px; transform: scale(1.03);">
         </div>
         <div class="photos-subgrid">
           <div class="photo-item portrait"><img src="images/msi-forge/msi-01.jpg" alt="MSI FORGE GK110 — Desk Flatlay"></div>
@@ -1104,27 +1196,72 @@
       </div>
     </article>
 
+    <!-- PROJECT 07: MEILLEURE VUE -->
+    <article class="case-study" id="project-7">
+      <div class="case-header">
+        <div>
+          <div class="case-num">Project 07</div>
+          <h2 class="case-title">Meilleure <em>Vue</em></h2>
+        </div>
+        <span class="case-type">Eyewear Commercial &amp; Brand Stills</span>
+      </div>
+
+      <div class="ps-grid">
+        <div class="ps-box">
+          <div class="ps-label">01. The Problem</div>
+          <p>
+            The optical eyewear brand lacked broad recognition, and the key challenge was
+            elevating its perception into a refined, high-end luxury label.
+          </p>
+        </div>
+        <div class="ps-box solution">
+          <div class="ps-label">02. The Solution</div>
+          <p>
+            Developed a polished visual identity and cinematic campaign films that lend the brand
+            an elevated aesthetic—highlighting elegance, craftsmanship, and quality in every frame.
+          </p>
+        </div>
+      </div>
+
+      <div class="photos-layout">
+        <div class="photo-wide is-poster">
+          <img src="images/meilleure-vue/mv-main.jpg" alt="Meilleure Vue — Main Product Still">
+        </div>
+        <div class="photos-subgrid">
+          <div class="photo-item portrait"><img src="images/meilleure-vue/mv-01.jpg" alt="Meilleure Vue — Portrait Still 01"></div>
+          <div class="photo-item portrait"><img src="images/meilleure-vue/mv-02.jpg" alt="Meilleure Vue — Portrait Still 02"></div>
+          <div class="photo-item portrait"><img src="images/meilleure-vue/mv-03.jpg" alt="Meilleure Vue — Portrait Still 03"></div>
+        </div>
+      </div>
+
+      <div class="video-footer">
+        <span class="video-meta">Campaign: Meilleure Vue &bull; Eyewear Identity &amp; Cinematography</span>
+        <span class="watch-link" style="opacity: 0.55; cursor: default;">&#9654; Video Link Coming Soon</span>
+      </div>
+    </article>
+
   </main>
 
-  <!-- FULL-BLEED BTS / CTA BANNER (mirrors bottom wide visual in reference) -->
+  <!-- FULL-BLEED SUNSET CTA BANNER -->
   <section class="bts-banner" id="bts">
-    <!-- Add BTS wide group/set photo here: <img src="images/bts-wide.jpg" alt="Behind the scenes"> -->
+    <img src="images/footer-sunset.jpg" alt="Sunset Horizon">
     <div class="bts-overlay">
       <div class="plus-badge">+</div>
-      <h2>Behind the scenes &amp; next campaign</h2>
-      <p>Available for brand commercials, product films, and campaign photography.</p>
-      <a href="mailto:hello@yourdomain.com" class="btn-outline">Start a Project</a>
+      <h2>Let&rsquo;s build your next campaign</h2>
+      <p>Brand films, product films, and campaign photography.</p>
+      <a href="mailto:ehiyani.11@gmail.com" class="btn-outline">Start a Project</a>
     </div>
   </section>
 
   <!-- MINIMAL FOOTER -->
   <footer class="footer" id="contact">
-    <span>&copy; 2026 Your Name Studio</span>
+    <span>&copy; Abdellah Elhiyani 2026</span>
     <div class="footer-links">
-      <a href="mailto:hello@yourdomain.com">Email</a>
-      <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://vimeo.com" target="_blank" rel="noopener">Vimeo</a>
-      <a href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="mailto:ehiyani.11@gmail.com">ehiyani.11@gmail.com</a>
+      <a href="tel:+212672526663">+212 672526663</a>
+      <a href="https://www.instagram.com/elhiyanii/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://vimeo.com/elhiyani" target="_blank" rel="noopener">Vimeo</a>
+      <a href="https://wa.me/212672526663" target="_blank" rel="noopener">WhatsApp</a>
     </div>
   </footer>
 
@@ -1180,6 +1317,28 @@
 
       if (prevBtn) prevBtn.addEventListener('click', () => strip.scrollBy({ left: -stepWidth(), behavior: 'smooth' }));
       if (nextBtn) nextBtn.addEventListener('click', () => strip.scrollBy({ left: stepWidth(), behavior: 'smooth' }));
+    }
+
+    // Custom cinema clapperboard cursor (snaps shut on click)
+    const clapCursor = document.getElementById('cursorClap');
+    if (clapCursor && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      window.addEventListener('mousemove', (e) => {
+        clapCursor.style.left = e.clientX + 'px';
+        clapCursor.style.top = e.clientY + 'px';
+        clapCursor.style.opacity = '1';
+      });
+
+      document.addEventListener('mouseleave', () => {
+        clapCursor.style.opacity = '0';
+      });
+
+      window.addEventListener('mousedown', () => clapCursor.classList.add('is-down'));
+      window.addEventListener('mouseup', () => clapCursor.classList.remove('is-down'));
+
+      document.querySelectorAll('a, button, .campaign-card, .watch-link').forEach((el) => {
+        el.addEventListener('mouseenter', () => clapCursor.classList.add('is-hover'));
+        el.addEventListener('mouseleave', () => clapCursor.classList.remove('is-hover'));
+      });
     }
   </script>
 
